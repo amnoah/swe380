@@ -1,6 +1,6 @@
 # SWE380
 
-Welcome to our class project for SWE 380! This read me will be updated soon with more information.
+Welcome to our class project for SWE 380! Please note that this project is not intended to be compiled into a standalone binary, but rather should be operated via IDE or by compiling in a command line.
 
 # Setup Note
 
@@ -96,9 +96,6 @@ Corrected results are in `results/issue9_corrected/`; the original 176 compariso
 - Local automated tests: 64 C++ and 13 Python passed directly; CTest timed out at 300 seconds.
 - Statistical analysis completed
 - Manual example validation remains pending
-- Issue #9: corrected historical analysis and single-reviewer scoring completed; independent second review not performed.
-- Issue #10: four research figures and supporting CSVs regenerated using the corrected historical results.
-- Issue #15: local test report generated; remote CI verification pending.
 
 Results are observational and do not establish
 causation. Detector accuracy requires human validation.
