@@ -1,0 +1,27 @@
+Tool: Claude (Anthropic), via claude.ai
+Date: 2026-12-03
+
+
+Files in this folder made with AI help in this round:
+- quality_export.cpp: added two columns at the end (completeness_score, flesch_reading_ease);
+  the existing columns are byte-for-byte unchanged (checked against the committed CSV)
+
+Other changes made with AI help:
+- Issue #15: test/check.h/.cpp (CHECK macro + report writer), test/test.cpp returns an exit code,
+  main.cpp accepts --test, existing tests converted from assert() to CHECK() (same conditions,
+  91 checks), reuse database tests are skipped (not failed) when the database is missing,
+  .github/workflows/tests.yml
+- CMakeLists.txt: minimum version 3.16, removed the unused winhttp library (it broke Mac/Linux
+  builds), one shared library for all evaluators, removed the broken MySqliteApp target and the
+  leftover tests/quality_tests.cpp (its tests already live in test/impl)
+
+How the output was checked:
+- Clean build in Release with no warnings; 58/58 tests pass with the database, 51 pass + 1 skipped
+  suite without it; a deliberately broken check makes the run fail with exit code 1
+- Figures were opened and checked for overlapping labels; each has a CSV of its numbers
+
+Follow-up: ChatGPT (OpenAI), 2026-12-03
+- Added code-sensitive exact matching, then revised fuzzy matching to exclude only fenced code after review.
+- Added regression tests, validation handling, clone locking, graph sensitivity analysis and CI report guards.
+- Restored explanatory comments and kept project documentation focused on the method.
+- The historical results are retained as a baseline; updated comparison rows and human annotations must be supported by actual run data.

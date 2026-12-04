@@ -280,15 +280,16 @@ void writeScatterSvg(const std::string& filename,
 } // namespace
 
 int main(int argc, char* argv[]) {
-    // Toggle this to false when you want to run the survival analysis.
+    // Run the tests with:  ./swe380 --test
+    // (or set this to true). Results go to test_results/test_results.md and junit.xml.
     bool testing = false;
+    if (argc > 1 && std::string(argv[1]) == "--test") testing = true;
     if (testing) {
-        Tester::runTests();
-        return 0;
+        return Tester::runTests("test_results");
     }
 
     // Usage:
-    //   ./skill_analyzer [database] [observation_timestamp] [output_prefix]
+    //   ./swe380 [database] [observation_timestamp] [output_prefix]
     const std::string dbPath =
         argc > 1 ? argv[1] : "agent_skills_sample.db";
     const std::string cutoff =
