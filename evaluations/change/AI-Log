@@ -1,0 +1,29 @@
+Tool: Claude (Anthropic), via claude.ai
+Date: 2026-11-29 / 2026-12-03
+
+
+What I asked:
+Evaluate my Issue #9 prototype (skill change detection), connect it to real data,
+and check if it works.
+
+What the AI produced:
+- change_evaluator.h/.cpp: rewrite of my prototype. Adds "edited" lines,
+  moved lines, and labels by retention and growth instead of "no line removed"
+- test/impl/change/change_test.cpp: 12 tests
+- tools/fetch_skill_history.py, tools/change_export.cpp, tools/analyze_changes.py
+- docs/issue9_skill_changes.md (draft)
+
+Why the rewrite: on 45 real skill histories my prototype labelled 33 as "reworked" and only 3 as
+"expanded"; skills that doubled in size were "reworked" because of a single typo fix.
+
+How the output was checked:
+- 12/12 change tests pass (Release build, so checks are not compiled out)
+- Every fetched "collected version" is verified: its Git hash equals the database's file_sha
+- Compared new vs prototype labels on the same 176 pairs; read sample diffs for each label
+- STILL TO DO: two team members label results/issue9/validation_sheet.csv
+
+Follow-up: ChatGPT (OpenAI), 2026-12-03
+- Added code-sensitive exact matching, then revised fuzzy matching to exclude only fenced code after review.
+- Added regression tests, validation handling, clone locking, graph sensitivity analysis and CI report guards.
+- Restored explanatory comments and kept project documentation focused on the method.
+- The historical results are retained as a baseline; updated comparison rows and human annotations must be supported by actual run data.

@@ -1,6 +1,8 @@
 #include "dependencies/sqlite3.h"
 #include "evaluations/examples/example_evaluator.h"
 #include "evaluations/length/length_evaluator.h"
+#include "evaluations/completeness/completeness_evaluator.h"
+#include "evaluations/readability/readability_evaluator.h"
 
 #include <cstdint>
 #include <fstream>
@@ -74,9 +76,11 @@ int main(int argc, char* argv[]) {
             << "has_examples,example_count,example_code_blocks,example_sections,example_density,"
             << "file_occurrences,repository_count,additional_repositories,distinct_owner_count,"
             << "history_fetched,commit_count,subsequent_commits,first_commit_at,last_commit_at,"
-            << "frontmatter_valid,has_scripts,has_references,repo_stars,repo_created_at,dataset_body_chars,body_chars_difference,body_chars_match\n";
+            << "frontmatter_valid,has_scripts,has_references,repo_stars,repo_created_at,dataset_body_chars,body_chars_difference,body_chars_match,"
+            << "completeness_score,flesch_reading_ease\n";
         size_t records = 0;
         int rc = SQLITE_OK;
+        SkillReadabilityAnalyzer readability;   // completeness + readability added for issue #10 graphs
         while ((rc = sqlite3_step(stmt)) == SQLITE_ROW) {
             const std::string content = readText(stmt, 3);
             const auto length = SkillLengthEvaluator::evaluate(content);
@@ -121,6 +125,8 @@ int main(int argc, char* argv[]) {
                 out << static_cast<std::int64_t>(length.characterCount) - provided << ',';
                 out << (provided == static_cast<std::int64_t>(length.characterCount) ? 1 : 0);
             } else out << ',';
+            out << ',' << evaluateSkillCompleteness(content);
+            out << ',' << readability.calculateScore(content, ReadabilityMetric::FleschReadingEase);
             out << '\n';
             ++records;
         }

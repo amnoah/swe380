@@ -1,0 +1,63 @@
+# Issue #15 - get test results automatically.
+# To include them, open Actions > Tests > "Run workflow" and tick "with database".
+
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      with_database:
+        description: "Download the GitSkills sample database and run the database tests too"
+        type: boolean
+        default: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Remove old reports
+        run: rm -rf test_results
+
+      - name: Download the sample database (only when asked)
+        if: ${{ inputs.with_database }}
+        run: |
+          curl -fL -o sample.zip https://github.com/giuseppedestefanis/gitskills-sample/raw/main/agent_skills_sample.zip
+          unzip -o sample.zip
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Python regression tests
+        run: |
+          python -m pip install -r requirements-issues.txt
+          python -m unittest discover -s tests -p test_issue_regressions.py -v
+
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+
+      - name: Run the tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Show the results on the Summary page
+        if: always()
+        run: |
+          if [ -f test_results/test_results.md ]; then
+            cat test_results/test_results.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No C++ test report was generated in this run. Check the preceding steps." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Save the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test_results/
+          if-no-files-found: ignore

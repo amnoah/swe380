@@ -1,7 +1,7 @@
 #include "reuse_test.h"
 
 #include <iostream>
-#include <cassert>
+#include "test/check.h"
 #include <cmath>
 #include <fstream>
 #include <stdexcept>
@@ -15,41 +15,39 @@ const string dbPath = "agent_skills_sample.db";
     // Test 1: Database connection
     void ReuseTest::testDatabaseConnection()
     {
-        cout << "\nTest 1: Database Connection" << endl;
+        TestReport::startTest("Database Connection");
 
         GitSkillsDatabaseParser parser(dbPath);
 
-        assert(parser.isOpen());
+        CHECK(parser.isOpen());
 
         cout << "Database connected successfully." << endl;
-        cout << "PASS" << endl;
     }
 
     // Test 2: Artifact count
     void ReuseTest::testArtifactCount()
     {
-        cout << "\nTest 2: Artifact Count" << endl;
+        TestReport::startTest("Artifact Count");
 
         GitSkillsDatabaseParser parser(dbPath);
 
-        assert(parser.isOpen());
+        CHECK(parser.isOpen());
 
         int64_t count = parser.getArtifactCount();
 
-        assert(count >= 0);
+        CHECK(count >= 0);
 
         cout << "Total artifacts: " << count << endl;
-        cout << "PASS" << endl;
     }
 
     // Test 3: Retrieve skills by repository
     void ReuseTest::testGetSkillsByRepository()
     {
-        cout << "\nTest 3: Skills By Repository" << endl;
+        TestReport::startTest("Skills By Repository");
 
         GitSkillsDatabaseParser parser(dbPath);
 
-        assert(parser.isOpen());
+        CHECK(parser.isOpen());
 
         vector<string> repos = parser.getMultiSkillRepositories(1);
 
@@ -58,23 +56,22 @@ const string dbPath = "agent_skills_sample.db";
             vector<SkillOccurrence> skills =
                 parser.getSkillsByRepository(repos[0]);
 
-            assert(!skills.empty());
+            CHECK(!skills.empty());
 
             cout << "Repository: " << repos[0] << endl;
             cout << "Skills found: " << skills.size() << endl;
         }
 
-        cout << "PASS" << endl;
     }
 
     // Test 4: Multi-skill repositories
     void ReuseTest::testMultiSkillRepositories()
     {
-        cout << "\nTest 4: Multi-Skill Repositories" << endl;
+        TestReport::startTest("Multi-Skill Repositories");
 
         GitSkillsDatabaseParser parser(dbPath);
 
-        assert(parser.isOpen());
+        CHECK(parser.isOpen());
 
         vector<string> repos =
             parser.getMultiSkillRepositories(10);
@@ -84,16 +81,15 @@ const string dbPath = "agent_skills_sample.db";
             cout << "Repository: " << repo << endl;
         }
 
-        assert(repos.size() <= 10);
+        CHECK(repos.size() <= 10);
 
         cout << "Repositories found: " << repos.size() << endl;
-        cout << "PASS" << endl;
     }
 
     // Test 5: Identical text similarity
     void ReuseTest::testSimilarityIdenticalText()
     {
-        cout << "\nTest 5: Identical Text Similarity" << endl;
+        TestReport::startTest("Identical Text Similarity");
 
         string text =
             "This skill provides instructions for analyzing text "
@@ -102,16 +98,15 @@ const string dbPath = "agent_skills_sample.db";
         double similarity =
             SkillReuseAnalyzer::calculateSimilarity(text, text);
 
-        assert(similarity == 1.0);
+        CHECK(similarity == 1.0);
 
         cout << "Similarity: " << similarity << endl;
-        cout << "PASS" << endl;
     }
 
     // Test 6: Different text similarity
     void ReuseTest::testSimilarityDifferentText()
     {
-        cout << "\nTest 6: Different Text Similarity" << endl;
+        TestReport::startTest("Different Text Similarity");
 
         string text1 =
             "This skill explains how to analyze documents and process text.";
@@ -122,17 +117,16 @@ const string dbPath = "agent_skills_sample.db";
         double similarity =
             SkillReuseAnalyzer::calculateSimilarity(text1, text2);
 
-        assert(similarity >= 0.0);
-        assert(similarity <= 1.0);
+        CHECK(similarity >= 0.0);
+        CHECK(similarity <= 1.0);
 
         cout << "Similarity: " << similarity << endl;
-        cout << "PASS" << endl;
     }
 
     // Test 7: Near-match similarity
     void ReuseTest::testSimilarityNearMatch()
     {
-        cout << "\nTest 7: Near-Match Similarity" << endl;
+        TestReport::startTest("Near-Match Similarity");
 
         string text1 =
             "This skill provides instructions for analyzing text "
@@ -145,17 +139,16 @@ const string dbPath = "agent_skills_sample.db";
         double similarity =
             SkillReuseAnalyzer::calculateSimilarity(text1, text2);
 
-        assert(similarity > 0.0);
-        assert(similarity < 1.0);
+        CHECK(similarity > 0.0);
+        CHECK(similarity < 1.0);
 
         cout << "Near-match similarity: " << similarity << endl;
-        cout << "PASS" << endl;
     }
 
     // Test 8: Frontmatter removal
     void ReuseTest::testFrontmatterRemoval()
     {
-        cout << "\nTest 8: Frontmatter Removal" << endl;
+        TestReport::startTest("Frontmatter Removal");
 
         string text1 =
             "---\n"
@@ -179,8 +172,8 @@ const string dbPath = "agent_skills_sample.db";
             SkillReuseAnalyzer::calculateSimilarity(
                 text1, text2, true);
 
-        assert(withoutFrontmatter == 1.0);
-        assert(withFrontmatter < withoutFrontmatter);
+        CHECK(withoutFrontmatter == 1.0);
+        CHECK(withFrontmatter < withoutFrontmatter);
 
         cout << "Similarity with frontmatter: "
              << withFrontmatter << endl;
@@ -188,13 +181,12 @@ const string dbPath = "agent_skills_sample.db";
         cout << "Similarity without frontmatter: "
              << withoutFrontmatter << endl;
 
-        cout << "PASS" << endl;
     }
 
     // Test 9: Survival rate calculation
     void ReuseTest::testSurvivalRate()
     {
-        cout << "\nTest 9: Survival Rate" << endl;
+        TestReport::startTest("Survival Rate");
 
         double activeRate =
             SkillReuseAnalyzer::calculateSurvivalRate(
@@ -208,8 +200,8 @@ const string dbPath = "agent_skills_sample.db";
                 "2025-02-01T00:00:00Z",
                 "2026-07-31T23:59:59Z");
 
-        assert(activeRate >= 0.0 && activeRate <= 1.0);
-        assert(droppedRate >= 0.0 && droppedRate <= 1.0);
+        CHECK(activeRate >= 0.0 && activeRate <= 1.0);
+        CHECK(droppedRate >= 0.0 && droppedRate <= 1.0);
 
         cout << "Active survival rate: "
              << activeRate << endl;
@@ -217,17 +209,16 @@ const string dbPath = "agent_skills_sample.db";
         cout << "Dropped survival rate: "
              << droppedRate << endl;
 
-        cout << "PASS" << endl;
     }
 
     // Test 10: Analyze repository reuse
     void ReuseTest::testAnalyzeRepositoryReuse()
     {
-        cout << "\nTest 10: Repository Reuse Analysis" << endl;
+        TestReport::startTest("Repository Reuse Analysis");
 
         SkillReuseAnalyzer analyzer(dbPath);
 
-        assert(analyzer.isOpen());
+        CHECK(analyzer.isOpen());
 
         GitSkillsDatabaseParser parser(dbPath);
 
@@ -241,11 +232,11 @@ const string dbPath = "agent_skills_sample.db";
 
             for (const auto& result : results)
             {
-                assert(result.reuseCount > 0);
-                assert(result.averageSimilarity >= 0.80);
-                assert(result.averageSimilarity <= 0.999);
-                assert(result.survivalRate >= 0.0);
-                assert(result.survivalRate <= 1.0);
+                CHECK(result.reuseCount > 0);
+                CHECK(result.averageSimilarity >= 0.80);
+                CHECK(result.averageSimilarity <= 0.999);
+                CHECK(result.survivalRate >= 0.0);
+                CHECK(result.survivalRate <= 1.0);
 
                 cout << "Repository: "
                      << result.repoFullName << endl;
@@ -270,17 +261,16 @@ const string dbPath = "agent_skills_sample.db";
             }
         }
 
-        cout << "PASS" << endl;
     }
 
     // Test 11: Analyze all repositories
     void ReuseTest::testAnalyzeAllRepositories()
     {
-        cout << "\nTest 11: Analyze All Repositories" << endl;
+        TestReport::startTest("Analyze All Repositories");
 
         SkillReuseAnalyzer analyzer(dbPath);
 
-        assert(analyzer.isOpen());
+        CHECK(analyzer.isOpen());
 
         vector<NearMatchReuseResult> results =
             analyzer.analyzeAllRepositories(5);
@@ -297,13 +287,12 @@ const string dbPath = "agent_skills_sample.db";
         cout << "Total reuse groups: "
              << results.size() << endl;
 
-        cout << "PASS" << endl;
     }
 
     // Test 12: Analysis options
     void ReuseTest::testAnalysisOptions()
     {
-        cout << "\nTest 12: Analysis Options" << endl;
+        TestReport::startTest("Analysis Options");
 
         AnalysisOptions options;
 
@@ -314,32 +303,38 @@ const string dbPath = "agent_skills_sample.db";
 
         SkillReuseAnalyzer analyzer(dbPath, options);
 
-        assert(analyzer.isOpen());
+        CHECK(analyzer.isOpen());
 
-        cout << "PASS" << endl;
     }
 
     // Run all tests
     void ReuseTest::runAllTests()
     {
-        cout << "=================================" << endl;
-        cout << " SKILL REUSE ANALYZER TESTS" << endl;
-        cout << "=================================" << endl;
+        TestReport::startSuite("Skill Reuse");
 
-        testDatabaseConnection();
-        testArtifactCount();
-        testGetSkillsByRepository();
-        testMultiSkillRepositories();
+        // These tests only need text, so they always run.
         testSimilarityIdenticalText();
         testSimilarityDifferentText();
         testSimilarityNearMatch();
         testFrontmatterRemoval();
         testSurvivalRate();
+
+        // These need the GitSkills sample database in the folder the program runs from.
+        if (!std::ifstream(dbPath).good()) {
+            const std::string reason = dbPath + " not found";
+            for (const char* name : {"Database Connection", "Artifact Count", "Skills By Repository",
+                                    "Multi-Skill Repositories", "Repository Reuse Analysis",
+                                    "Analyze All Repositories", "Analysis Options"}) {
+                TestReport::skipTest(name, reason);
+            }
+            return;
+        }
+        testDatabaseConnection();
+        testArtifactCount();
+        testGetSkillsByRepository();
+        testMultiSkillRepositories();
         testAnalyzeRepositoryReuse();
         testAnalyzeAllRepositories();
         testAnalysisOptions();
 
-        cout << "\n=================================" << endl;
-        cout << " ALL TESTS COMPLETED SUCCESSFULLY" << endl;
-        cout << "=================================" << endl;
     }
