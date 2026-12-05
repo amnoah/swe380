@@ -1,7 +1,7 @@
 #include "completeness_test.h"
 
 #include <iostream>
-#include <cassert>
+#include "test/check.h"
 #include <cmath>
 #include <string>
 
@@ -29,36 +29,34 @@ const string completeSkill =
 // Test 1: Empty skill
 void CompletenessTest::testEmptySkill()
 {
-    cout << "\nTest 1: Empty Skill" << endl;
+    TestReport::startTest("Empty Skill");
 
     double score = evaluateSkillCompleteness("");
 
-    assert(score == 0.0);
+    CHECK(score == 0.0);
 
     cout << "Completeness score: " << score << endl;
-    cout << "PASS" << endl;
 }
 
 
 // Test 2: Complete skill
 void CompletenessTest::testCompleteSkill()
 {
-    cout << "\nTest 2: Complete Skill" << endl;
+    TestReport::startTest("Complete Skill");
 
     double score = evaluateSkillCompleteness(completeSkill);
 
-    assert(score > 0.80);
-    assert(score <= 1.0);
+    CHECK(score > 0.80);
+    CHECK(score <= 1.0);
 
     cout << "Completeness score: " << score << endl;
-    cout << "PASS" << endl;
 }
 
 
 // Test 3: Score range
 void CompletenessTest::testScoreRange()
 {
-    cout << "\nTest 3: Score Range" << endl;
+    TestReport::startTest("Score Range");
 
     string skill =
         "# Introduction\n"
@@ -67,18 +65,17 @@ void CompletenessTest::testScoreRange()
 
     double score = evaluateSkillCompleteness(skill);
 
-    assert(score >= 0.0);
-    assert(score <= 1.0);
+    CHECK(score >= 0.0);
+    CHECK(score <= 1.0);
 
     cout << "Completeness score: " << score << endl;
-    cout << "PASS" << endl;
 }
 
 
 // Test 4: Frontmatter detection
 void CompletenessTest::testFrontmatterDetection()
 {
-    cout << "\nTest 4: Frontmatter Detection" << endl;
+    TestReport::startTest("Frontmatter Detection");
 
     string skill =
         "---\n"
@@ -91,18 +88,17 @@ void CompletenessTest::testFrontmatterDetection()
 
     double score = evaluateSkillCompleteness(skill);
 
-    assert(score > 0.0);
-    assert(score <= 1.0);
+    CHECK(score > 0.0);
+    CHECK(score <= 1.0);
 
     cout << "Completeness score: " << score << endl;
-    cout << "PASS" << endl;
 }
 
 
 // Test 5: Missing frontmatter
 void CompletenessTest::testMissingFrontmatter()
 {
-    cout << "\nTest 5: Missing Frontmatter" << endl;
+    TestReport::startTest("Missing Frontmatter");
 
     string skillWithFrontmatter = completeSkill;
 
@@ -123,7 +119,7 @@ void CompletenessTest::testMissingFrontmatter()
     double withoutFrontmatter =
         evaluateSkillCompleteness(skillWithoutFrontmatter);
 
-    assert(withFrontmatter > withoutFrontmatter);
+    CHECK(withFrontmatter > withoutFrontmatter);
 
     cout << "Score with frontmatter: "
          << withFrontmatter << endl;
@@ -131,14 +127,13 @@ void CompletenessTest::testMissingFrontmatter()
     cout << "Score without frontmatter: "
          << withoutFrontmatter << endl;
 
-    cout << "PASS" << endl;
 }
 
 
 // Test 6: Missing name and description
 void CompletenessTest::testMissingNameAndDescription()
 {
-    cout << "\nTest 6: Missing Name and Description" << endl;
+    TestReport::startTest("Missing Name and Description");
 
     string skill =
         "---\n"
@@ -151,13 +146,13 @@ void CompletenessTest::testMissingNameAndDescription()
 
     double score = evaluateSkillCompleteness(skill);
 
-    assert(score >= 0.0);
-    assert(score <= 1.0);
+    CHECK(score >= 0.0);
+    CHECK(score <= 1.0);
 
     double completeScore =
         evaluateSkillCompleteness(completeSkill);
 
-    assert(completeScore > score);
+    CHECK(completeScore > score);
 
     cout << "Score with missing metadata: "
          << score << endl;
@@ -165,14 +160,13 @@ void CompletenessTest::testMissingNameAndDescription()
     cout << "Score with complete metadata: "
          << completeScore << endl;
 
-    cout << "PASS" << endl;
 }
 
 
 // Test 7: Bracket balance
 void CompletenessTest::testBracketBalance()
 {
-    cout << "\nTest 7: Bracket Balance" << endl;
+    TestReport::startTest("Bracket Balance");
 
     string validSkill = completeSkill;
 
@@ -185,7 +179,7 @@ void CompletenessTest::testBracketBalance()
     double invalidScore =
         evaluateSkillCompleteness(invalidSkill);
 
-    assert(validScore > invalidScore);
+    CHECK(validScore > invalidScore);
 
     cout << "Valid bracket score: "
          << validScore << endl;
@@ -193,14 +187,13 @@ void CompletenessTest::testBracketBalance()
     cout << "Invalid bracket score: "
          << invalidScore << endl;
 
-    cout << "PASS" << endl;
 }
 
 
 // Test 8: Unclosed code block
 void CompletenessTest::testUnclosedCodeBlock()
 {
-    cout << "\nTest 8: Unclosed Code Block" << endl;
+    TestReport::startTest("Unclosed Code Block");
 
     string validSkill = completeSkill;
 
@@ -215,7 +208,7 @@ void CompletenessTest::testUnclosedCodeBlock()
     double invalidScore =
         evaluateSkillCompleteness(invalidSkill);
 
-    assert(validScore > invalidScore);
+    CHECK(validScore > invalidScore);
 
     cout << "Valid code block score: "
          << validScore << endl;
@@ -223,14 +216,13 @@ void CompletenessTest::testUnclosedCodeBlock()
     cout << "Unclosed code block score: "
          << invalidScore << endl;
 
-    cout << "PASS" << endl;
 }
 
 
 // Test 9: Punctuation health
 void CompletenessTest::testPunctuationHealth()
 {
-    cout << "\nTest 9: Punctuation Health" << endl;
+    TestReport::startTest("Punctuation Health");
 
     string validSkill = completeSkill;
 
@@ -251,7 +243,7 @@ void CompletenessTest::testPunctuationHealth()
     double invalidScore =
         evaluateSkillCompleteness(invalidSkill);
 
-    assert(validScore > invalidScore);
+    CHECK(validScore > invalidScore);
 
     cout << "Valid punctuation score: "
          << validScore << endl;
@@ -259,14 +251,13 @@ void CompletenessTest::testPunctuationHealth()
     cout << "Invalid punctuation score: "
          << invalidScore << endl;
 
-    cout << "PASS" << endl;
 }
 
 
 // Test 10: Incomplete sentences
 void CompletenessTest::testIncompleteSentences()
 {
-    cout << "\nTest 10: Incomplete Sentences" << endl;
+    TestReport::startTest("Incomplete Sentences");
 
     string validSkill =
         "---\n"
@@ -295,7 +286,7 @@ void CompletenessTest::testIncompleteSentences()
     double incompleteScore =
         evaluateSkillCompleteness(incompleteSkill);
 
-    assert(validScore > incompleteScore);
+    CHECK(validScore > incompleteScore);
 
     cout << "Complete sentence score: "
          << validScore << endl;
@@ -303,14 +294,13 @@ void CompletenessTest::testIncompleteSentences()
     cout << "Incomplete sentence score: "
          << incompleteScore << endl;
 
-    cout << "PASS" << endl;
 }
 
 
 // Test 11: Placeholder detection
 void CompletenessTest::testPlaceholderDetection()
 {
-    cout << "\nTest 11: Placeholder Detection" << endl;
+    TestReport::startTest("Placeholder Detection");
 
     string validSkill = completeSkill;
 
@@ -323,7 +313,7 @@ void CompletenessTest::testPlaceholderDetection()
     double placeholderScore =
         evaluateSkillCompleteness(placeholderSkill);
 
-    assert(validScore > placeholderScore);
+    CHECK(validScore > placeholderScore);
 
     cout << "Valid content score: "
          << validScore << endl;
@@ -331,14 +321,13 @@ void CompletenessTest::testPlaceholderDetection()
     cout << "Placeholder content score: "
          << placeholderScore << endl;
 
-    cout << "PASS" << endl;
 }
 
 
 // Test 12: Short content
 void CompletenessTest::testShortContent()
 {
-    cout << "\nTest 12: Short Content" << endl;
+    TestReport::startTest("Short Content");
 
     string shortSkill =
         "---\n"
@@ -354,8 +343,8 @@ void CompletenessTest::testShortContent()
     double completeScore =
         evaluateSkillCompleteness(completeSkill);
 
-    assert(shortScore >= 0.0);
-    assert(shortScore < completeScore);
+    CHECK(shortScore >= 0.0);
+    CHECK(shortScore < completeScore);
 
     cout << "Short content score: "
          << shortScore << endl;
@@ -363,14 +352,13 @@ void CompletenessTest::testShortContent()
     cout << "Complete content score: "
          << completeScore << endl;
 
-    cout << "PASS" << endl;
 }
 
 
 // Test 13: Headers and code exclusion
 void CompletenessTest::testHeaderAndCodeExclusion()
 {
-    cout << "\nTest 13: Header and Code Exclusion" << endl;
+    TestReport::startTest("Header and Code Exclusion");
 
     string skill =
         "---\n"
@@ -390,22 +378,19 @@ void CompletenessTest::testHeaderAndCodeExclusion()
 
     double score = evaluateSkillCompleteness(skill);
 
-    assert(score >= 0.0);
-    assert(score <= 1.0);
+    CHECK(score >= 0.0);
+    CHECK(score <= 1.0);
 
     cout << "Completeness score: "
          << score << endl;
 
-    cout << "PASS" << endl;
 }
 
 
 // Run all tests
 void CompletenessTest::runAllTests()
 {
-    cout << "=================================" << endl;
-    cout << " SKILL COMPLETENESS ANALYZER TESTS" << endl;
-    cout << "=================================" << endl;
+    TestReport::startSuite("Skill Completeness");
 
     testEmptySkill();
     testCompleteSkill();
@@ -421,7 +406,4 @@ void CompletenessTest::runAllTests()
     testShortContent();
     testHeaderAndCodeExclusion();
 
-    cout << "\n=================================" << endl;
-    cout << " ALL TESTS COMPLETED SUCCESSFULLY" << endl;
-    cout << "=================================" << endl;
 }

@@ -1,7 +1,7 @@
 #include "readability_test.h"
 
 #include <iostream>
-#include <cassert>
+#include "test/check.h"
 #include <cmath>
 #include <fstream>
 
@@ -15,42 +15,40 @@ using namespace std;
     // Test 1: Basic text analysis
     void ReadabilityTest::testBasicAnalysis()
     {
-        cout << "\nTest 1: Basic Text Analysis" << endl;
+        TestReport::startTest("Basic Text Analysis");
 
         string text = "The cat sat.";
 
         ReadabilityMetrics result = analyzer.analyze(text);
 
-        assert(result.wordCount == 3);
-        assert(result.sentenceCount == 1);
-        assert(result.syllableCount == 3);
+        CHECK(result.wordCount == 3);
+        CHECK(result.sentenceCount == 1);
+        CHECK(result.syllableCount == 3);
 
         cout << "Words: " << result.wordCount << endl;
         cout << "Sentences: " << result.sentenceCount << endl;
         cout << "Syllables: " << result.syllableCount << endl;
-        cout << "PASS" << endl;
     }
 
     // Test 2: Empty input
     void ReadabilityTest::testEmptyInput()
     {
-        cout << "\nTest 2: Empty Input" << endl;
+        TestReport::startTest("Empty Input");
 
         string text = "";
 
         ReadabilityMetrics result = analyzer.analyze(text);
 
-        assert(result.wordCount == 0);
-        assert(result.sentenceCount == 0);
-        assert(result.syllableCount == 0);
+        CHECK(result.wordCount == 0);
+        CHECK(result.sentenceCount == 0);
+        CHECK(result.syllableCount == 0);
 
-        cout << "PASS" << endl;
     }
 
     // Test 3: Different readability metrics
     void ReadabilityTest::testReadabilityMetrics()
     {
-        cout << "\nTest 3: Readability Metrics" << endl;
+        TestReport::startTest("Readability Metrics");
 
         string text =
             "The cat sat on the mat. "
@@ -72,11 +70,11 @@ using namespace std;
         double fog = analyzer.calculateScore(
             text, ReadabilityMetric::GunningFogIndex);
 
-        assert(std::isfinite(flesch));
-        assert(std::isfinite(grade));
-        assert(std::isfinite(coleman));
-        assert(std::isfinite(ari));
-        assert(std::isfinite(fog));
+        CHECK(std::isfinite(flesch));
+        CHECK(std::isfinite(grade));
+        CHECK(std::isfinite(coleman));
+        CHECK(std::isfinite(ari));
+        CHECK(std::isfinite(fog));
 
         cout << "Flesch Reading Ease: " << flesch << endl;
         cout << "Flesch-Kincaid Grade: " << grade << endl;
@@ -84,25 +82,23 @@ using namespace std;
         cout << "Automated Readability: " << ari << endl;
         cout << "Gunning Fog Index: " << fog << endl;
 
-        cout << "PASS" << endl;
     }
 
     // Test 4: Syllable counting
     void ReadabilityTest::testSyllableCounting()
     {
-        cout << "\nTest 4: Syllable Counting" << endl;
+        TestReport::startTest("Syllable Counting");
 
-        assert(SkillReadabilityAnalyzer::countSyllables("cat") == 1);
-        assert(SkillReadabilityAnalyzer::countSyllables("beautiful") == 3);
-        assert(SkillReadabilityAnalyzer::countSyllables("") == 0);
+        CHECK(SkillReadabilityAnalyzer::countSyllables("cat") == 1);
+        CHECK(SkillReadabilityAnalyzer::countSyllables("beautiful") == 3);
+        CHECK(SkillReadabilityAnalyzer::countSyllables("") == 0);
 
-        cout << "PASS" << endl;
     }
 
     // Test 5: Markdown preprocessing
     void ReadabilityTest::testMarkdownPreprocessing()
     {
-        cout << "\nTest 5: Markdown Preprocessing" << endl;
+        TestReport::startTest("Markdown Preprocessing");
 
         string text =
             "# Introduction\n"
@@ -111,18 +107,17 @@ using namespace std;
 
         ReadabilityMetrics result = analyzer.analyze(text);
 
-        assert(result.wordCount == 13);
+        CHECK(result.wordCount == 13);
 
         cout << "Words after Markdown processing: "
              << result.wordCount << endl;
 
-        cout << "PASS" << endl;
     }
 
     // Test 6: Ignore code blocks
     void ReadabilityTest::testIgnoreCodeBlocks()
     {
-        cout << "\nTest 6: Ignore Code Blocks" << endl;
+        TestReport::startTest("Ignore Code Blocks");
 
         string text =
             "The cat sat on the mat.\n"
@@ -133,18 +128,17 @@ using namespace std;
 
         ReadabilityMetrics result = analyzer.analyze(text);
 
-        assert(result.wordCount == 9);
+        CHECK(result.wordCount == 9);
 
         cout << "Words after removing code: "
              << result.wordCount << endl;
 
-        cout << "PASS" << endl;
     }
 
     // Test 7: Ignore frontmatter
     void ReadabilityTest::testIgnoreFrontmatter()
     {
-        cout << "\nTest 7: Ignore Frontmatter" << endl;
+        TestReport::startTest("Ignore Frontmatter");
 
         string text =
             "---\n"
@@ -155,18 +149,17 @@ using namespace std;
 
         ReadabilityMetrics result = analyzer.analyze(text);
 
-        assert(result.wordCount == 6);
+        CHECK(result.wordCount == 6);
 
         cout << "Words after removing frontmatter: "
              << result.wordCount << endl;
 
-        cout << "PASS" << endl;
     }
 
     // Test 8: File-based analysis
     void ReadabilityTest::testFileAnalysis()
     {
-        cout << "\nTest 8: File-Based Analysis" << endl;
+        TestReport::startTest("File-Based Analysis");
 
         ofstream file("test_skill.md");
 
@@ -176,18 +169,17 @@ using namespace std;
         ReadabilityMetrics result =
             analyzer.analyzeFile("test_skill.md");
 
-        assert(result.wordCount == 6);
+        CHECK(result.wordCount == 6);
 
         cout << "Words read from file: "
              << result.wordCount << endl;
 
-        cout << "PASS" << endl;
     }
 
     // Test 9: Static evaluation
     void ReadabilityTest::testStaticEvaluation()
     {
-        cout << "\nTest 9: Static Evaluation" << endl;
+        TestReport::startTest("Static Evaluation");
 
         string text = "The cat sat on the mat.";
 
@@ -196,20 +188,17 @@ using namespace std;
             ReadabilityMetric::FleschReadingEase
         );
 
-        assert(std::isfinite(score));
+        CHECK(std::isfinite(score));
 
         cout << "Static readability score: "
              << score << endl;
 
-        cout << "PASS" << endl;
     }
 
     // Run all tests
     void ReadabilityTest::runAllTests()
     {
-        cout << "=================================" << endl;
-        cout << " SKILL READABILITY ANALYZER TESTS" << endl;
-        cout << "=================================" << endl;
+        TestReport::startSuite("Skill Readability");
 
         testBasicAnalysis();
         testEmptyInput();
@@ -221,7 +210,4 @@ using namespace std;
         testFileAnalysis();
         testStaticEvaluation();
 
-        cout << "\n=================================" << endl;
-        cout << " ALL TESTS COMPLETED SUCCESSFULLY" << endl;
-        cout << "=================================" << endl;
     }

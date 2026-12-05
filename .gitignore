@@ -6,3 +6,20 @@ __pycache__/
 *.pyc
 results/my_test_run/
 results/my_test_features.csv
+# Issue #9: Git clones made by tools/fetch_skill_history.py (several GB)
+history/
+
+build-issues/
+history_pilot/
+results/issue9_verify/
+results/issue9_pilot/
+
+# Local history clones and transfer artifacts
+history_corrected/
+*.patch
+*.zip
+verification/
+FIXES_AND_RUN_GUIDE.md
+PR_and_issue_comments.md
+change_regression
+change_regression.exe

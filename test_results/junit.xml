@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="swe380" tests="69" failures="0" skipped="0">
+  <testcase classname="Skill Completeness" name="Empty Skill"></testcase>
+  <testcase classname="Skill Completeness" name="Complete Skill"></testcase>
+  <testcase classname="Skill Completeness" name="Score Range"></testcase>
+  <testcase classname="Skill Completeness" name="Frontmatter Detection"></testcase>
+  <testcase classname="Skill Completeness" name="Missing Frontmatter"></testcase>
+  <testcase classname="Skill Completeness" name="Missing Name and Description"></testcase>
+  <testcase classname="Skill Completeness" name="Bracket Balance"></testcase>
+  <testcase classname="Skill Completeness" name="Unclosed Code Block"></testcase>
+  <testcase classname="Skill Completeness" name="Punctuation Health"></testcase>
+  <testcase classname="Skill Completeness" name="Incomplete Sentences"></testcase>
+  <testcase classname="Skill Completeness" name="Placeholder Detection"></testcase>
+  <testcase classname="Skill Completeness" name="Short Content"></testcase>
+  <testcase classname="Skill Completeness" name="Header and Code Exclusion"></testcase>
+  <testcase classname="Examples" name="Basic processing"></testcase>
+  <testcase classname="Examples" name="Non-example Code Blocks"></testcase>
+  <testcase classname="Examples" name="Example code blocks"></testcase>
+  <testcase classname="Examples" name="In-line Example"></testcase>
+  <testcase classname="Examples" name="No code block"></testcase>
+  <testcase classname="Examples" name="Non-example data"></testcase>
+  <testcase classname="Examples" name="Linux commands example"></testcase>
+  <testcase classname="Length" name="Basic processing"></testcase>
+  <testcase classname="Length" name="Yaml Stripping"></testcase>
+  <testcase classname="Length" name="UTF Handling"></testcase>
+  <testcase classname="Length" name="Empty Skills"></testcase>
+  <testcase classname="Length" name="Addl Metadata"></testcase>
+  <testcase classname="Skill Readability" name="Basic Text Analysis"></testcase>
+  <testcase classname="Skill Readability" name="Empty Input"></testcase>
+  <testcase classname="Skill Readability" name="Readability Metrics"></testcase>
+  <testcase classname="Skill Readability" name="Syllable Counting"></testcase>
+  <testcase classname="Skill Readability" name="Markdown Preprocessing"></testcase>
+  <testcase classname="Skill Readability" name="Ignore Code Blocks"></testcase>
+  <testcase classname="Skill Readability" name="Ignore Frontmatter"></testcase>
+  <testcase classname="Skill Readability" name="File-Based Analysis"></testcase>
+  <testcase classname="Skill Readability" name="Static Evaluation"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Identical versions are unchanged"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Whitespace, letter case and Windows line endings are ignored"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Front matter changes are ignored"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Pure addition is an expansion"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Expansion plus a typo fix is still an expansion"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Reworded line counts as edited, not removed plus added"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Mostly rewritten skill is rewritten"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Removing lines is a reduction"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Reordered steps are detected"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Repeated lines are matched one-to-one"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Empty versions"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Fenced Python indentation is significant"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Fenced command case is significant"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Inline code and indented code are significant"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Reworded inline-code sentence counts as edited"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Indented list prose can be reworded"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Prose normalization resumes after a fence"></testcase>
+  <testcase classname="Skill Change (Issue #9)" name="Line similarity"></testcase>
+  <testcase classname="Tool References" name="Basic Tool References"></testcase>
+  <testcase classname="Tool References" name="Repeated Tool References"></testcase>
+  <testcase classname="Tool References" name="Case Insensitivity"></testcase>
+  <testcase classname="Tool References" name="Partial Word Matching"></testcase>
+  <testcase classname="Tool References" name="Empty Skills"></testcase>
+  <testcase classname="Skill Reuse" name="Identical Text Similarity"></testcase>
+  <testcase classname="Skill Reuse" name="Different Text Similarity"></testcase>
+  <testcase classname="Skill Reuse" name="Near-Match Similarity"></testcase>
+  <testcase classname="Skill Reuse" name="Frontmatter Removal"></testcase>
+  <testcase classname="Skill Reuse" name="Survival Rate"></testcase>
+  <testcase classname="Skill Reuse" name="Database Connection"></testcase>
+  <testcase classname="Skill Reuse" name="Artifact Count"></testcase>
+  <testcase classname="Skill Reuse" name="Skills By Repository"></testcase>
+  <testcase classname="Skill Reuse" name="Multi-Skill Repositories"></testcase>
+  <testcase classname="Skill Reuse" name="Repository Reuse Analysis"></testcase>
+  <testcase classname="Skill Reuse" name="Analyze All Repositories"></testcase>
+  <testcase classname="Skill Reuse" name="Analysis Options"></testcase>
+</testsuite>

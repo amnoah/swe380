@@ -1,103 +1,57 @@
 
-cmake_minimum_required(VERSION 4.0)
-project(swe380)
+cmake_minimum_required(VERSION 3.16)
+project(swe380 C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include_directories(.)
 
-add_executable(MySqliteApp main.cpp dependencies/sqlite3.c
-        test/test.cpp
-        test/impl/readability/readability_test.cpp
-        test/impl/readability/readability_test.h
-        test/test.h
-        test/impl/reuse/reuse_test.cpp
-        test/impl/reuse/reuse_test.h
-        test/impl/examples/examples_test.cpp
-        test/impl/examples/examples_test.h
-        test/impl/length/length_test.cpp
-        test/impl/length/length_test.h
-        test/impl/completeness/completeness_test.cpp
-        test/impl/completeness/completeness_test.h
-        evaluations/tools/tool_evaluator.cpp
-        evaluations/tools/tool_evaluator.h
-)
-
-add_executable(swe380
-        main.cpp
-        main.h
-        main.cpp
-        main.h
-        evaluations/completeness/completeness_evaluator.h
+# All the skill evaluators, built once and shared by every program below.
+add_library(skill_evaluators STATIC
+        evaluations/shared/markdown_utils.cpp
         evaluations/completeness/completeness_evaluator.cpp
-        evaluations/examples/example_evaluator.h
         evaluations/examples/example_evaluator.cpp
         evaluations/length/length_evaluator.cpp
-        evaluations/length/length_evaluator.h
-        evaluations/readability/readability_evaluator.h
         evaluations/readability/readability_evaluator.cpp
         evaluations/reuse/reuse_evaluator.cpp
-        evaluations/reuse/reuse_evaluator.h
+        evaluations/change/change_evaluator.cpp
         evaluations/tools/tool_evaluator.cpp
-        evaluations/tools/tool_evaluator.h
-        evaluations/shared/markdown_utils.cpp
-        evaluations/shared/markdown_utils.h
+        dependencies/sqlite3.c
+)
+target_include_directories(skill_evaluators PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+# Main program: survival analysis, or the test suite with  ./swe380 --test
+add_executable(swe380
+        main.cpp
         test/test.cpp
-        test/test.h
+        test/check.cpp
+        test/impl/change/change_test.cpp
         test/impl/completeness/completeness_test.cpp
-        test/impl/completeness/completeness_test.h
         test/impl/examples/examples_test.cpp
-        test/impl/examples/examples_test.h
         test/impl/length/length_test.cpp
-        test/impl/length/length_test.h
         test/impl/readability/readability_test.cpp
-        test/impl/readability/readability_test.h
         test/impl/reuse/reuse_test.cpp
-        test/impl/reuse/reuse_test.h
-        dependencies/sqlite3.c
-        dependencies/sqlite3.h
+        test/impl/tools/tool_test.cpp
 )
+target_link_libraries(swe380 PRIVATE skill_evaluators)
 
-target_link_libraries(swe380 PRIVATE winhttp)
+# RQ2: export length and example measurements for every skill
+add_executable(quality_export tools/quality_export.cpp)
+target_link_libraries(quality_export PRIVATE skill_evaluators)
 
-# RQ2: Skill Length and Example Evaluation
+# Issue #9: compare old and new versions of skills (see tools/fetch_skill_history.py)
+add_executable(change_export tools/change_export.cpp
+        test/impl/tools/tool_test.h
+        test/impl/tools/tool_test.cpp)
+target_link_libraries(change_export PRIVATE skill_evaluators)
 
-add_library(skill_quality_features STATIC
-        evaluations/shared/markdown_utils.cpp
-        evaluations/length/length_evaluator.cpp
-        evaluations/examples/example_evaluator.cpp
-        evaluations/tools/tool_evaluator.cpp
-)
-
-target_include_directories(skill_quality_features
-        PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
-)
-
-# Export skill measurements
-add_executable(quality_export
-        tools/quality_export.cpp
-        dependencies/sqlite3.c
-)
-
-target_link_libraries(quality_export
-        PRIVATE skill_quality_features
-)
-
-# Automated tests
+# Tests:  ctest --test-dir build --output-on-failure
+# They run from the repository folder so the reuse tests can find agent_skills_sample.db
+# (without it, those tests are reported as skipped instead of failing).
 include(CTest)
-
 if(BUILD_TESTING)
-    add_executable(quality_tests
-            tests/quality_tests.cpp
-    )
-
-    target_link_libraries(quality_tests
-            PRIVATE skill_quality_features
-    )
-
-    add_test(
-            NAME quality_features
-            COMMAND quality_tests
-    )
+        add_test(NAME all_tests
+                COMMAND swe380 --test
+                WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
