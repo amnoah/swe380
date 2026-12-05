@@ -6,6 +6,7 @@
 #include "evaluations/examples/example_evaluator.h"
 #include "evaluations/length/length_evaluator.h"
 #include "evaluations/readability/readability_evaluator.h"
+#include "evaluations/tools/tool_evaluator.h"
 
 #include <algorithm>
 #include <cmath>
@@ -27,6 +28,7 @@ struct SkillResult {
     double examplesPer1000Words = 0.0;
     double wordCount = 0.0;
     double fleschReadingEase = 0.0;
+    double toolReferences = 0.0;
 };
 
 std::string csvEscape(const std::string& value) {
@@ -71,7 +73,7 @@ void writeCsv(const std::string& filename,
     if (!out) throw std::runtime_error("Could not create CSV file: " + filename);
 
     out << "repository,skill_path,survival_rate_percent,completeness_score,"
-           "examples_per_1000_words,word_count,flesch_reading_ease\n";
+           "examples_per_1000_words,word_count,flesch_reading_ease,tool_references\n";
     out << std::fixed << std::setprecision(4);
 
     for (const auto& row : rows) {
@@ -81,7 +83,8 @@ void writeCsv(const std::string& filename,
             << row.completeness << ','
             << row.examplesPer1000Words << ','
             << row.wordCount << ','
-            << row.fleschReadingEase << '\n';
+            << row.fleschReadingEase << ','
+            << row.toolReferences << '\n';
     }
 }
 
@@ -260,11 +263,14 @@ void writeScatterSvg(const std::string& filename,
          &SkillResult::wordCount,
          std::max(1.0, safeMax(rows, &SkillResult::wordCount) * 1.05)},
         {"Readability vs. survival", "Flesch Reading Ease",
-         &SkillResult::fleschReadingEase, 120.0}
+         &SkillResult::fleschReadingEase, 120.0},
+        {"Tool references vs. survival", "Total tool references",
+         &SkillResult::toolReferences,
+         std::max(1.0, safeMax(rows, &SkillResult::toolReferences) * 1.05)}
     };
 
     out << "<svg xmlns=\"http://www.w3.org/2000/svg\" "
-           "width=\"1200\" height=\"900\" viewBox=\"0 0 1200 900\">\n";
+           "width=\"1200\" height=\"1300\" viewBox=\"0 0 1200 1300\">\n";
     out << "<rect width=\"100%\" height=\"100%\" fill=\"white\"/>\n";
     out << "<text x=\"600\" y=\"34\" text-anchor=\"middle\" "
            "font-family=\"Arial\" font-size=\"23\" font-weight=\"bold\">"
@@ -274,6 +280,7 @@ void writeScatterSvg(const std::string& filename,
     drawScatterPlot(out, rows, plots[1], 610, 55, 565, 390);
     drawScatterPlot(out, rows, plots[2], 25, 465, 565, 390);
     drawScatterPlot(out, rows, plots[3], 610, 465, 565, 390);
+    drawScatterPlot(out, rows, plots[4], 25, 875, 565, 390);
     out << "</svg>\n";
 }
 
@@ -353,6 +360,13 @@ int main(int argc, char* argv[]) {
                 row.fleschReadingEase = readability.calculateScore(
                     skill.content, ReadabilityMetric::FleschReadingEase
                 );
+
+                // Tool reference evaluation
+                const ToolMetrics tools =
+                    SkillToolEvaluator::evaluate(skill.content);
+
+                row.toolReferences =
+                    static_cast<double>(tools.totalReferences);
 
                 results.push_back(std::move(row));
             }

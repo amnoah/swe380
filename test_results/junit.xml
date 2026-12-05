@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="swe380" tests="64" failures="0" skipped="0">
+<testsuite name="swe380" tests="69" failures="0" skipped="0">
   <testcase classname="Skill Completeness" name="Empty Skill"></testcase>
   <testcase classname="Skill Completeness" name="Complete Skill"></testcase>
   <testcase classname="Skill Completeness" name="Score Range"></testcase>
@@ -52,6 +52,11 @@
   <testcase classname="Skill Change (Issue #9)" name="Indented list prose can be reworded"></testcase>
   <testcase classname="Skill Change (Issue #9)" name="Prose normalization resumes after a fence"></testcase>
   <testcase classname="Skill Change (Issue #9)" name="Line similarity"></testcase>
+  <testcase classname="Tool References" name="Basic Tool References"></testcase>
+  <testcase classname="Tool References" name="Repeated Tool References"></testcase>
+  <testcase classname="Tool References" name="Case Insensitivity"></testcase>
+  <testcase classname="Tool References" name="Partial Word Matching"></testcase>
+  <testcase classname="Tool References" name="Empty Skills"></testcase>
   <testcase classname="Skill Reuse" name="Identical Text Similarity"></testcase>
   <testcase classname="Skill Reuse" name="Different Text Similarity"></testcase>
   <testcase classname="Skill Reuse" name="Near-Match Similarity"></testcase>

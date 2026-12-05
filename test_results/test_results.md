@@ -1,10 +1,10 @@
 # Test results
 
-Run on 2026-12-03 21:37.
+Run on 2026-12-04 20:46.
 
 | Result | Tests |
 |---|---:|
-| Passed | 64 |
+| Passed | 69 |
 | Failed | 0 |
 | Skipped | 0 |
 
@@ -62,6 +62,11 @@ Run on 2026-12-03 21:37.
 | Skill Change (Issue #9) | Indented list prose can be reworded | 2 | passed |
 | Skill Change (Issue #9) | Prose normalization resumes after a fence | 1 | passed |
 | Skill Change (Issue #9) | Line similarity | 3 | passed |
+| Tool References | Basic Tool References | 2 | passed |
+| Tool References | Repeated Tool References | 2 | passed |
+| Tool References | Case Insensitivity | 2 | passed |
+| Tool References | Partial Word Matching | 2 | passed |
+| Tool References | Empty Skills | 2 | passed |
 | Skill Reuse | Identical Text Similarity | 1 | passed |
 | Skill Reuse | Different Text Similarity | 2 | passed |
 | Skill Reuse | Near-Match Similarity | 2 | passed |

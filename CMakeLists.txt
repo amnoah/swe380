@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.16)
 project(swe380 C CXX)
 
@@ -15,6 +16,7 @@ add_library(skill_evaluators STATIC
         evaluations/readability/readability_evaluator.cpp
         evaluations/reuse/reuse_evaluator.cpp
         evaluations/change/change_evaluator.cpp
+        evaluations/tools/tool_evaluator.cpp
         dependencies/sqlite3.c
 )
 target_include_directories(skill_evaluators PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -30,6 +32,7 @@ add_executable(swe380
         test/impl/length/length_test.cpp
         test/impl/readability/readability_test.cpp
         test/impl/reuse/reuse_test.cpp
+        test/impl/tools/tool_test.cpp
 )
 target_link_libraries(swe380 PRIVATE skill_evaluators)
 
@@ -46,7 +49,7 @@ target_link_libraries(change_export PRIVATE skill_evaluators)
 # (without it, those tests are reported as skipped instead of failing).
 include(CTest)
 if(BUILD_TESTING)
-    add_test(NAME all_tests
-             COMMAND swe380 --test
-             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+        add_test(NAME all_tests
+                COMMAND swe380 --test
+                WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
