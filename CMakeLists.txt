@@ -41,9 +41,7 @@ add_executable(quality_export tools/quality_export.cpp)
 target_link_libraries(quality_export PRIVATE skill_evaluators)
 
 # Issue #9: compare old and new versions of skills (see tools/fetch_skill_history.py)
-add_executable(change_export tools/change_export.cpp
-        test/impl/tools/tool_test.h
-        test/impl/tools/tool_test.cpp)
+add_executable(change_export tools/change_export.cpp)
 target_link_libraries(change_export PRIVATE skill_evaluators)
 
 # Tests:  ctest --test-dir build --output-on-failure
